@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10 Hours at the STEM Fest — Constraints & Compromise</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #060a13;
+      color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.38) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.38) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .blueprint-panel {
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.5) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.5) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .activity-card {
+      background-color: #0f172a;
+      transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .activity-card:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16 px-4 sm:px-6 lg:px-8 pt-6">
+
+  <div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- 1. TOP HUD & COMPLETE SPEAKING PROMPTS TRACKER -->
+    <header class="blueprint-panel rounded-2xl border-2 border-sky-500/35 p-5 sm:p-6 shadow-2xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono-code text-xs font-bold">GRADE 10 • STEM</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono-code text-xs font-semibold">SPEAKING &amp; OPTIMIZATION</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-50 tracking-tight">
+            ∑ 10 Hours at the STEM Fest — Constraints &amp; Compromise
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
+            Imagine we’ve got 10 hours and $100 at this STEM festival, and we’re planning the day together. <span class="text-sky-300 font-semibold">10 hours</span> и <span class="text-sky-300 font-semibold">$100</span>. No spoilers yet, just build your ideal version first and tell me why each block makes sense.
+          </p>
+        </div>
+
+        <!-- Monospace Counters HUD & Reset Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+          <div class="grid grid-cols-2 gap-3">
+            <div id="timeHudBox" class="rounded-xl bg-slate-950/90 border-2 border-sky-500/40 px-4 py-3 min-w-[140px] transition-colors">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono-code uppercase tracking-wider text-slate-400">Time</span>
+                <span class="text-[11px] font-mono-code text-slate-500">≤ 10.0h</span>
+              </div>
+              <div id="timeCounterVal" class="text-2xl sm:text-3xl font-mono-code font-bold text-sky-400 mt-1">0.0h</div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
+                <div id="timeBar" class="h-full bg-sky-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="budgetHudBox" class="rounded-xl bg-slate-950/90 border-2 border-sky-500/40 px-4 py-3 min-w-[140px] transition-colors">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono-code uppercase tracking-wider text-slate-400">Budget</span>
+                <span class="text-[11px] font-mono-code text-slate-500">≤ $100</span>
+              </div>
+              <div id="budgetCounterVal" class="text-2xl sm:text-3xl font-mono-code font-bold text-sky-400 mt-1">$0</div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
+                <div id="budgetBar" class="h-full bg-sky-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex sm:flex-col gap-2">
+            <button
+              type="button"
+              onclick="resetActivities()"
+              class="flex-1 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold transition cursor-pointer whitespace-nowrap"
+            >
+              Reset Selection
+            </button>
+            <button
+              type="button"
+              onclick="resetPhrases()"
+              class="flex-1 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-200 text-xs font-semibold transition cursor-pointer whitespace-nowrap"
+            >
+              Reset Phrases
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete 20-Phrase Speaking Prompts & Vocabulary Bank -->
+      <div class="mt-6 pt-5 border-t border-dashed border-slate-700/90">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-mono-code font-bold uppercase tracking-wider text-amber-300">
+              Speaking Prompts &amp; Target Vocabulary Bank
+            </span>
+          </div>
+          <span id="phraseScore" class="text-xs font-mono-code font-bold text-emerald-400 bg-slate-950/90 px-3 py-1 rounded-lg border border-emerald-500/30">
+            Used: 0 / 20
+          </span>
+        </div>
+
+        <div id="phraseGroupsContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5"></div>
+      </div>
+    </header>
+
+    <!-- 2. INTERACTIVE 9-CARD ACTIVITY GRID WITH SVG ARTWORK & RU HINTS -->
+    <section aria-label="STEM Festival Activities">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-mono-code font-bold uppercase tracking-wider text-slate-400">
+          STEM Fest Modules // 
+        </h2>
+        <span id="selectedCountBadge" class="text-xs font-mono-code text-sky-300">0 / 9 selected</span>
+      </div>
+      <div id="activitiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 3. DYNAMIC TEACHER NEGOTIATION COACH & GLOSSARY -->
+    <section class="blueprint-panel rounded-2xl border-2 border-slate-700/80 p-5 sm:p-6 shadow-2xl space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-dashed border-slate-700">
+        <div>
+          <span class="text-xs font-mono-code text-violet-400 font-bold uppercase tracking-wider">Live Negotiation Coach</span>
+          <h2 class="text-lg font-bold text-slate-100">Speaking Prompts &amp; Co-Planner Challenges</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onclick="triggerChallenge()"
+            class="px-3.5 py-2 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/50 text-violet-200 text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer"
+          >
+            <span>⚡</span>
+            <span>Challenge </span>
+          </button>
+          <button
+            id="toggleGlossaryBtn"
+            type="button"
+            onclick="toggleGlossary()"
+            class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold transition flex items-center gap-2 cursor-pointer"
+          >
+            <span>📖</span>
+            <span id="glossaryBtnLabel">Teacher's Glossary</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Status Banner -->
+      <div id="dynamicBanner" class="rounded-xl p-4 border-l-4 transition-all"></div>
+
+      <!-- Random Co-Planner Objection Box (when Challenge is clicked) -->
+      <div id="challengeBox" class="hidden rounded-xl bg-violet-950/35 border border-violet-400/40 p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-mono-code font-bold text-violet-300 uppercase">⚡ Stubborn Co-Planner Objection</span>
+          <button type="button" onclick="triggerChallenge()" class="text-xs font-mono-code text-violet-300 hover:text-white underline cursor-pointer">Next objection →</button>
+        </div>
+        <p id="challengeQuote" class="text-sm sm:text-base font-semibold text-slate-100 italic"></p>
+        <p id="challengeHint" class="text-xs text-violet-200/90"></p>
+      </div>
+
+      <!-- 3-Column Quick Model Scaffolding -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-slate-950/85 border border-sky-500/30 p-4">
+          <div class="text-xs font-mono-code font-bold text-sky-400 uppercase mb-1.5">01. Likes &amp; Dislikes + Adjectives</div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            “<span class="text-sky-300 font-semibold">I'm really into</span> hands-on physics and <span class="text-sky-300 font-semibold">fond of</span> chaotic systems, whereas <span class="text-rose-300 font-semibold">I'm not keen on</span> VR — <span class="text-rose-300 font-semibold">it's not my cup of tea</span>.”
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-slate-950/85 border border-violet-500/30 p-4">
+          <div class="text-xs font-mono-code font-bold text-violet-400 uppercase mb-1.5">02. Discussing Options</div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            “<span class="text-violet-300 font-semibold">Given the choice, I'd</span> <span class="text-violet-300 font-semibold">much rather</span> join the puzzle sprint than browse books because I get <span class="text-violet-300 font-semibold">thrilled by</span> tough algorithms.”
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-slate-950/85 border border-emerald-500/30 p-4">
+          <div class="text-xs font-mono-code font-bold text-emerald-400 uppercase mb-1.5">03. Compromising</div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            “<span class="text-emerald-300 font-semibold">I'd be happy to</span> skip the VR lab, <span class="text-emerald-300 font-semibold">but</span> <span class="text-emerald-300 font-semibold">how about if we</span> build the chaos pendulum, <span class="text-emerald-300 font-semibold">then we can</span> afford the planetarium?”
+          </p>
+        </div>
+      </div>
+
+      <!-- Collapsible Teacher's Glossary -->
+      <div id="glossaryPanel" class="hidden pt-4 border-t border-dashed border-slate-700 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-amber-300">📖Glossary </h3>
+            <p class="text-xs text-slate-400">Check out if you know all of them</p>
+          </div>
+          <input
+            type="text"
+            id="glossaryFilter"
+            oninput="renderGlossary()"
+            placeholder="Поиск по слову или переводу..."
+            class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs text-slate-100 placeholder-slate-500 w-full sm:w-64"
+          />
+        </div>
+        <div id="glossaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ALL 20 Target Phrases grouped by the two source images
+    const PHRASE_GROUPS = [
+      {
+        id: 'grp-likes',
+        title: 'A. Likes & Dislikes',
+        accent: 'sky',
+        border: 'border-sky-500/30',
+        headerColor: 'text-sky-400',
+        activePill: 'bg-sky-500/20 border-sky-400 text-sky-200',
+        items: [
+          { id: 'p1', text: "I'm really into ..." },
+          { id: 'p2', text: "I'm passionate about ..." },
+          { id: 'p3', text: "I'm (not) keen on ..." },
+          { id: 'p4', text: "I'm (not) a big fan of ..." },
+          { id: 'p5', text: "I can't stand ..." },
+          { id: 'p6', text: "It's not my cup of tea" },
+          { id: 'p7', text: "What I love about ... is ... / The thing I love/like about ... is ..." }
+        ]
+      },
+      {
+        id: 'grp-options',
+        title: 'B. Discussing Options',
+        accent: 'violet',
+        border: 'border-violet-500/30',
+        headerColor: 'text-violet-400',
+        activePill: 'bg-violet-500/20 border-violet-400 text-violet-200',
+        items: [
+          { id: 'p8', text: "I'd prefer (to do that) because ..." },
+          { id: 'p9', text: "I'd rather (do that) because ..." },
+          { id: 'p10', text: "I'd much rather ..." },
+          { id: 'p11', text: "Given the choice, I'd ..." }
+        ]
+      },
+      {
+        id: 'grp-compromise',
+        title: 'C. Compromising',
+        accent: 'emerald',
+        border: 'border-emerald-500/30',
+        headerColor: 'text-emerald-400',
+        activePill: 'bg-emerald-500/20 border-emerald-400 text-emerald-200',
+        items: [
+          { id: 'p12', text: "I'd be happy to ..., but ..." },
+          { id: 'p13', text: "How about if we ... (do your idea), then we can ... (do my idea)?" }
+        ]
+      },
+      {
+        id: 'grp-preps',
+        title: 'D. Adjectives & Prepositions',
+        accent: 'amber',
+        border: 'border-amber-500/30',
+        headerColor: 'text-amber-400',
+        activePill: 'bg-amber-500/20 border-amber-400 text-amber-200',
+        items: [
+          { id: 'p14', text: "(be) fond of" },
+          { id: 'p15', text: "(be) nervous about" },
+          { id: 'p16', text: "(be) terrified of" },
+          { id: 'p17', text: "(be) thrilled by" },
+          { id: 'p18', text: "(be) into" },
+          { id: 'p19', text: "(be) keen on" },
+          { id: 'p20', text: "(be) fed up with", note: "Note: 'fed up of' in the textbook is a typo — use 'with'!" }
+        ]
+      }
+    ];
+
+    // 9 STEM Festival Activities with Custom Vector SVG Artwork + Russian Translation & Explanation
+    const ACTIVITIES = [
+      {
+        id: 1,
+        title: "Build a chaos pendulum & film slow-mo",
+        hours: 2.0,
+        cost: 25,
+        tag: "Physics & Lab",
+        formula: "θ'' + (g/L)sinθ = 0",
+        accentHex: "#38bdf8",
+        ruTitle: "Собрать маятник хаоса и снять его в замедленной съёмке",
+        ruExplain: "Двойной физический маятник (chaos pendulum), траектория которого непредсказуема при малейшем изменении начального угла. Slow-mo — высокоскоростная съёмка с замедлением.",
+        speakingTip: "“I'm thrilled by nonlinear physics, so I'd love to film the chaos pendulum!”",
+        svgArt: `
+          <svg viewBox="0 0 220 76" class="w-full h-16 rounded-xl bg-slate-950/90 border border-slate-800/90">
+            <line x1="65" y1="10" x2="155" y2="10" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.6"/>
+            <line x1="110" y1="10" x2="88" y2="38" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="88" cy="38" r="5" fill="#38bdf8"/>
+            <line x1="88" y1="38" x2="132" y2="56" stroke="#fbbf24" stroke-width="2"/>
+            <circle cx="132" cy="56" r="6" fill="#fbbf24"/>
+            <path d="M 132 56 C 155 48, 150 22, 122 25 C 96 28, 70 58, 102 64" fill="none" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="3 3" stroke-opacity="0.7"/>
+            <text x="165" y="65" fill="#64748b" font-family="monospace" font-size="9">240 FPS</text>
+          </svg>`
+      },
+      {
+        id: 2,
+        title: "Quantum chip proof-of-concept demo",
+        hours: 2.0,
+        cost: 30,
+        tag: "Cutting-Edge",
+        formula: "|ψ⟩ = α|0⟩ + β|1⟩",
+        accentHex: "#a78bfa",
+        ruTitle: "Демонстрация прототипа квантового чипа",
+        ruExplain: "Proof-of-concept (PoC) — демонстрация того, что теоретическая идея работает на реальном железе (квантовом процессоре с кубитами).",
+        speakingTip: "“I'm really into quantum computing, even though I'm a bit nervous about understanding the hardware.”",
+        svgArt: `
+          <svg viewBox="0 0 220 76" class="w-full h-16 rounded-xl bg-slate-950/90 border border-slate-800/90">
+            <rect x="86" y="16" width="48" height="44" rx="6" fill="#2e1065" stroke="#a78bfa" stroke-width="1.8"/>
+            <rect x="96" y="26" width="28" height="24" rx="3" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+            <circle cx="110" cy="38" r="4" fill="#a78bfa"/>
+            <g stroke="#a78bfa" stroke-width="1.5" stroke-opacity="0.75">
+              <line x1="72" y1="24" x2="86" y2="24"/><line x1="72" y1="38" x2="86" y2="38"/><line x1="72" y1="52" x2="86" y2="52"/>
+              <line x1="134" y1="24" x2="148" y2="24"/><line x1="134" y1="38" x2="148" y2="38"/><line x1="134" y1="52" x2="148" y2="52"/>
+            </g>
+            <text x="160" y="65" fill="#a78bfa" fill-opacity="0.7" font-family="monospace" font-size="9">QUBIT</text>
+          </svg>`
+      },
+      {
+        id: 3,
+        title: "Botanical & Acoustic Pavilion walk",
+        hours: 1.5,
+        cost: 0,
+        tag: "Calm & Free",
+        formula: "v = f · λ",
+        accentHex: "#34d399",
+        ruTitle: "Прогулка по ботаническому и акустическому павильону",
+        ruExplain: "Павильон, где звуковые волны, резонанс и эхо сочетаются с живыми растениями. Отличный бесплатный вариант для отдыха мозга.",
+        speakingTip: "“I'm fed up with noisy crowds, so I'd be happy to take a free walk here.”",
+        svgArt: `
+          <svg viewBox="0 0 220 76" class="w-full h-16 rounded-xl bg-slate-950/90 border border-slate-800/90">
+            <path d="M 25 42 Q 45 14, 65 42 T 105 42 T 145 42 T 185 42" fill="none" stroke="#34d399" stroke-width="1.8"/>
+            <path d="M 25 42 Q 45 66, 65 42 T 105 42 T 145 42 T 185 42" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.6"/>
+            <line x1="20" y1="42" x2="195" y2="42" stroke="#334155" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="162" y="65" fill="#34d399" fill-opacity="0.7" font-family="monospace" font-size="9">440 Hz</text>
+          </svg>`
+      },
+      {
+        id: 4,
+        title: "90-min algorithmic puzzle sprint",
+        hours: 1.5,
+        cost: 15,
+        tag: "Math & Logic",
+        formula: "O(n log n)",
+        accentHex: "#fbbf24",
+        ruTitle: "90-минутный спринт по алгоритмическим головоломкам",
+        ruExplain: "Короткий олимпиадный турнир на логику, комбинаторику и оптимизацию алгоритмов за полтора часа.",
+        speakingTip: "“Given the choice, I'd much rather do the puzzle sprint because I'm fond of logic problems.”",
+        svgArt: `
+          <svg viewBox="0 0 220 76" class="w-full h-16 rounded-xl bg-slate-950/90 border border-slate-800/90">
+            <g stroke="#fbbf24" stroke-width="1.3" fill="none">
+              <rect x="68" y="14" width="24" height="24" rx="3"/>
+              <rect x="98" y="14" width="24" height="24" rx="3" fill="#451a03"/>
+              <rect x="128" y="14" width="24" height="24" rx="3"/>
+              <rect x="68" y="42" width="24" height="24" rx="3" fill="#451a03"/>
+              <rect x="98" y="42" width="24" height="24" rx="3"/>
+              <rect x="128" y="42" width="24" height="24" rx="3" fill="#451a03"/>
+            </g>
+            <text x="110" y="30" fill="#fbbf24" font-family="monospace" font-size="11" text-anchor="middle">1</text>
+            <text x="80" y="58" fill="#fbbf24" font-family="monospace" font-size="11" text-anchor="middle">0</text>
+            <text x="140" y="58" fill="#fbbf24" font-family="monospace" font-size="11" text-anchor="middle">1</text>
+          </svg>`
+      },
+      {
+        id: 5,
+        title: "Ramen & code review with a mentor",
+        hours: 1.0,
+        cost: 15,
+        tag: "Food & Tech",
+        formula: "git diff --stat",
+        accentHex: "#fb923c",
+        ruTitle: "Рамен и разбор кода (code review) с ментором",
+        ruExplain: "Неформальный обед за лапшой рамен вместе с опытным разработчиком (mentor), который проверяет твой код и подсказывает, как сделать его чище.",
+        speakingTip: "“I'd prefer to grab ramen with a mentor rather than waste $40 on VR.”",
+        svgArt: `
+          <svg viewBox="0 0 220 76" class="w-full h-16 rounded-xl bg-slate-950/90 border border-slate-800/90">
+            <path d="M 78 36 A 32 24 0 0 0 142 36 Z" fill="#431407" stroke="#fb923c" stroke-width="1.8"/>
+            <line x1="72" y1="24" x2="148" y2="18" stroke="#38bdf8" stroke-width="1.5"/>
+            <line x1="72" y1="29" x2="148" y2="25" stroke="#38bdf8" stroke-width="1.5"/>
+            <path d="M 94 14 Q 98 8 94 4" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+            <path d="M 110 14 Q 114 8 110 4" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+            <text x="158" y="65" fill="#fb923c" fill-opacity="0.7" font-family="monospace" font-size="9">&lt;/code&gt;</text>
+          </svg>`
+      },
+      {
+        id: 6,
+        title: "Flight simulator in the VR lab",
+        hours: 2.0,
+        cost: 40,
+        tag: "Simulation",
+        formula: "L = ½ρv²SC_L",
+        accentHex: "#f43f5e",
+        ruTitle: "Авиасимулятор в лаборатории виртуальной реальности",
+        ruExplain: "Полёт на реалистичном симуляторе в VR-шлеме с расчётом аэродинамической подъёмной силы. Самый дорогой модуль ($40).",
+        speakingTip: "“VR flight simulators aren't really my cup of tea — and it's way too pricey!”",
+        svgArt: `
+          <svg viewBox="0 0 220 76" class="w-full h-16 rounded-xl bg-slate-950/90 border border-slate-800/90">
+            <circle cx="110" cy="38" r="26" fill="none" stroke="#f43f5e" stroke-width="1.6"/>
+            <line x1="74" y1="38" x2="146" y2="38" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <polyline points="94,42 104,38 110,43 116,38 126,42" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
+            <text x="154" y="65" fill="#f43f5e" fill-opacity="0.7" font-family="monospace" font-size="9">PITCH 0°</text>
+          </svg>`
+      },
+      {
+        id: 7,
+        title: "Rare math & sci-fi book stall",
+        hours: 1.0,
+        cost: 20,
+        tag: "Books",
+        formula: "e^(iπ) + 1 = 0",
+        accentHex: "#38bdf8",
+        ruTitle: "Книжный стенд с редкими изданиями по математике и научной фантастике",
+        ruExplain: "Book stall — книжный развал или стенд на фестивале, где можно найти букинистические задачники и классику sci-fi.",
+        speakingTip: "“I'm a big fan of classic sci-fi, so I'd be happy to spend an hour browsing books.”",
+        svgArt: `
+          <svg viewBox="0 0 220 76" class="w-full h-16 rounded-xl bg-slate-950/90 border border-slate-800/90">
+            <path d="M 70 20 Q 90 16 110 24 L 110 58 Q 90 50 70 54 Z" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+            <path d="M 150 20 Q 130 16 110 24 L 110 58 Q 130 50 150 54 Z" fill="#172554" stroke="#38bdf8" stroke-width="1.6"/>
+            <line x1="78" y1="32" x2="102" y2="35" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.6"/>
+            <line x1="118" y1="35" x2="142" y2="32" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.6"/>
+          </svg>`
+      },
+      {
+        id: 8,
+        title: "Debate: AI vs. pure mathematicians",
+        hours: 1.5,
+        cost: 0,
+        tag: "Discussion",
+        formula: "∀x ∃y P(x,y)",
+        accentHex: "#a78bfa",
+        ruTitle: "Дебаты: «Заменит ли ИИ чистых математиков?»",
+        ruExplain: "Pure mathematicians — математики-теоретики, доказывающие фундаментальные теоремы. Открытая дискуссия о том, смогут ли нейросети доказывать гипотезы лучше людей.",
+        speakingTip: "“I'm passionate about pure math, and I can't stand people saying AI will replace mathematicians!”",
+        svgArt: `
+          <svg viewBox="0 0 220 76" class="w-full h-16 rounded-xl bg-slate-950/90 border border-slate-800/90">
+            <line x1="110" y1="14" x2="110" y2="62" stroke="#a78bfa" stroke-width="1.8"/>
+            <line x1="72" y1="26" x2="148" y2="20" stroke="#38bdf8" stroke-width="1.8"/>
+            <polygon points="72,26 62,44 82,44" fill="none" stroke="#38bdf8" stroke-width="1.4"/>
+            <polygon points="148,20 138,38 158,38" fill="none" stroke="#fbbf24" stroke-width="1.4"/>
+            <text x="64" y="56" fill="#38bdf8" font-family="monospace" font-size="9">AI</text>
+            <text x="136" y="56" fill="#fbbf24" font-family="monospace" font-size="9">MATH</text>
+          </svg>`
+      },
+      {
+        id: 9,
+        title: "Planetarium show on black holes",
+        hours: 2.0,
+        cost: 30,
+        tag: "Astrophysics",
+        formula: "R_s = 2GM / c²",
+        accentHex: "#34d399",
+        ruTitle: "Полнокупольное шоу в планетарии о чёрных дырах",
+        ruExplain: "Визуализация горизонта событий, гравитационного линзирования и радиуса Шварцшильда (R_s = 2GM/c²) на куполе планетария.",
+        speakingTip: "“I'm terrified of black holes in theory, yet I'm really keen on watching the astrophysics show!”",
+        svgArt: `
+          <svg viewBox="0 0 220 76" class="w-full h-16 rounded-xl bg-slate-950/90 border border-slate-800/90">
+            <ellipse cx="110" cy="38" rx="46" ry="12" fill="none" stroke="#fbbf24" stroke-width="1.8" transform="rotate(-14 110 38)"/>
+            <circle cx="110" cy="38" r="14" fill="#020617" stroke="#34d399" stroke-width="1.8"/>
+            <circle cx="52" cy="18" r="1.5" fill="#f8fafc"/><circle cx="168" cy="22" r="1.5" fill="#f8fafc"/><circle cx="162" cy="58" r="1.5" fill="#38bdf8"/>
+          </svg>`
+      }
+    ];
+
+    // Co-Planner Objections to force compromise
+    const CHALLENGES = [
+      {
+        quote: "“I really want to do the Flight Simulator ($40) AND the Planetarium ($30) AND the Quantum Chip ($30). That's $100 already—we don't need anything else!”",
+        hint: "Force a compromise: point out that 3 modules = only 6 hours, leaving 4 empty hours with $0 left! Use 'I'd be happy to..., but...' or 'How about if we...?'"
+      },
+      {
+        quote: "“Let's skip all the math and coding stuff—puzzles and quantum chips are boring. Let's just eat ramen, walk in the park, and buy sci-fi books!”",
+        hint: "Push back diplomatically using 'not my cup of tea / not a big fan of' + 'Given the choice, I'd much rather...' to keep at least one STEM lab."
+      },
+      {
+        quote: "“I'm terrified of falling behind on my Olympiad prep, so I only want the 90-min puzzle sprint and nothing else.”",
+        hint: "Negotiate a balanced schedule using 'I'd rather...' and 'How about if we..., then we can...?'"
+      },
+      {
+        quote: "“Why waste 2 hours filming a chaos pendulum when we can just watch a 30-second video on YouTube for free?”",
+        hint: "Defend hands-on physics using 'What I love about... is...' or 'I'm thrilled by...'!"
+      }
+    ];
+
+    // Complete Russian-English Teacher's Glossary
+    const GLOSSARY = [
+      { term: "(be) fond of", ru: "любить, испытывать тёплую привязанность", desc: "Требует предлога of + существительное/герундий (fond of solving puzzles)." },
+      { term: "(be) nervous about", ru: "нервничать, переживать из-за чего-то", desc: "Используется с предлогом about перед событием или действием (nervous about the Olympiad)." },
+      { term: "(be) terrified of", ru: "испытывать сильный страх / ужас перед чем-то", desc: "Предлог of + существительное или V-ing (terrified of forgetting formulas)." },
+      { term: "(be) thrilled by", ru: "приходить в восторг от чего-то", desc: "Сильная положительная эмоция, предлог by (также возможны with / about)." },
+      { term: "(be) into something", ru: "сильно увлекаться чем-то", desc: "Разговорный, но очень естественный синоним interested in (I'm really into astrophysics)." },
+      { term: "(be) keen on", ru: "очень хотеть, иметь большой интерес к", desc: "Предлог on + существительное/герундий (keen on following AI trends)." },
+      { term: "(be) fed up with", ru: "быть сытым по горло, ужасно устать от", desc: "В учебнике опечатка 'fed up of' — в нормативном английском правильно 'fed up with'!" },
+      { term: "not my cup of tea", ru: "не моё, не в моём вкусе", desc: "Вежливая идиома для отказа без грубости." },
+      { term: "can't stand", ru: "терпеть не могу", desc: "После глагола ставится герундий (V-ing) или существительное." },
+      { term: "I'd rather vs. I'd prefer", ru: "я бы предпочёл / лучше бы я...", desc: "I'd rather + глагол БЕЗ to (I'd rather go), но I'd prefer + TO + глагол (I'd prefer to go)." },
+      { term: "Given the choice", ru: "будь у меня выбор / если выбирать", desc: "Вводная конструкция перед условным наклонением (Given the choice, I'd...)." },
+      { term: "chaos pendulum", ru: "маятник хаоса (двойной маятник)", desc: "Физическая система с непредсказуемой траекторией при малых изменениях старта." },
+      { term: "proof-of-concept (PoC)", ru: "проверка концепции, рабочий прототип идеи", desc: "Демонстрация того, что теоретическая модель работает на практике." },
+      { term: "algorithmic puzzle sprint", ru: "спринт по решению алгоритмических задач", desc: "Короткий интенсивный турнир на скорость и оптимальность алгоритмов." },
+      { term: "code review", ru: "ревью (проверка) кода", desc: "Разбор кода с ментором для поиска багов и улучшения архитектуры." },
+      { term: "book stall", ru: "книжный стенд / прилавок", desc: "Небольшая торговая точка или стенд на фестивале/ярмарке." },
+      { term: "pure mathematicians", ru: "чистые математики (теоретики)", desc: "Учёные, занимающиеся фундаментальной математикой без прямой прикладной цели." },
+      { term: "constraints & trade-offs", ru: "ограничения и компромиссы", desc: "Граничные условия задачи (10h, $100) и вынужденный баланс при выборе." }
+    ];
+
+    // Application State
+    const state = {
+      selectedActivities: new Set(),
+      usedPhrases: new Set(),
+      openTranslations: new Set(),
+      glossaryOpen: false,
+      challengeIdx: -1
+    };
+
+    const TOTAL_PHRASES = PHRASE_GROUPS.reduce((sum, g) => sum + g.items.length, 0);
+
+    // 1. Render All 20 Target Phrases (with cross-off support)
+    function renderPhraseBank() {
+      const container = document.getElementById('phraseGroupsContainer');
+      container.innerHTML = PHRASE_GROUPS.map(group => {
+        const pillsHtml = group.items.map(item => {
+          const isUsed = state.usedPhrases.has(item.id);
+          const pillStyle = isUsed
+            ? 'bg-emerald-500/15 border-emerald-400/70 text-emerald-300/75 opacity-75'
+            : `bg-slate-950/90 border-slate-700/90 hover:border-amber-400/60 text-slate-100 hover:text-amber-200`;
+
+          return `
+            <button
+              type="button"
+              onclick="togglePhrase('${item.id}')"
+              title="${item.note || 'Click to mark as used'}"
+              class="w-full text-left px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-all flex items-start justify-between gap-2 cursor-pointer ${pillStyle}"
+            >
+              <span class="leading-snug ${isUsed ? 'line-through decoration-emerald-400 decoration-2' : ''}">
+                ${item.text}
+                ${item.note ? `<span class="block text-[10px] text-amber-400/90 no-underline mt-0.5">${item.note}</span>` : ''}
+              </span>
+              <span class="font-mono-code text-[11px] font-bold shrink-0 mt-0.5 ${isUsed ? 'text-emerald-400' : 'text-slate-600'}">
+                ${isUsed ? '✓' : '+'}
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="rounded-xl bg-slate-950/65 border ${group.border} p-3 flex flex-col gap-2">
+            <div class="text-[11px] font-mono-code font-bold uppercase tracking-wider ${group.headerColor}">
+              ${group.title}
+            </div>
+            <div class="space-y-1.5">${pillsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('phraseScore').textContent = `Used: ${state.usedPhrases.size} / ${TOTAL_PHRASES}`;
+    }
+
+    function togglePhrase(phraseId) {
+      if (state.usedPhrases.has(phraseId)) {
+        state.usedPhrases.delete(phraseId);
+      } else {
+        state.usedPhrases.add(phraseId);
+      }
+      renderPhraseBank();
+    }
+
+    // 2. Render 9 Activity Cards + SVG Artwork + Collapsible RU Hint + HUD Update
+    function renderActivitiesAndHud() {
+      const grid = document.getElementById('activitiesGrid');
+      let totalHours = 0;
+      let totalCost = 0;
+
+      grid.innerHTML = ACTIVITIES.map(item => {
+        const isSelected = state.selectedActivities.has(item.id);
+        const isRuOpen = state.openTranslations.has(item.id);
+
+        if (isSelected) {
+          totalHours += item.hours;
+          totalCost += item.cost;
+        }
+
+        const cardBorder = isSelected
+          ? 'border-sky-400 bg-sky-950/35 shadow-lg shadow-sky-500/15'
+          : 'border-slate-800 hover:border-slate-600';
+
+        const badgeStyle = isSelected
+          ? 'bg-sky-500/25 border-sky-400/60 text-sky-300'
+          : 'bg-slate-900 border-slate-700 text-slate-400';
+
+        return `
+          <article
+            onclick="toggleActivity(${item.id})"
+            class="activity-card rounded-2xl border-2 ${cardBorder} p-4 sm:p-5 cursor-pointer flex flex-col justify-between gap-3.5"
+          >
+            <div class="space-y-3">
+              <!-- Top Tag & Formula -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${badgeStyle}">
+                  ${isSelected ? 'IN PLAN ✓' : item.tag}
+                </span>
+                <span class="font-mono-code text-[11px] text-slate-500">${item.formula}</span>
+              </div>
+
+              <!-- Custom Vector Blueprint SVG Illustration -->
+              <div class="pointer-events-none select-none">
+                ${item.svgArt}
+              </div>
+
+              <!-- Activity Title -->
+              <h3 class="text-base font-bold text-slate-100 leading-snug">
+                <span class="font-mono-code text-xs text-slate-500 mr-1">0${item.id}.</span>${item.title}
+              </h3>
+
+              <!-- Collapsible Russian Translation & Explanation Box -->
+              ${isRuOpen ? `
+                <div onclick="event.stopPropagation()" class="rounded-xl bg-slate-950/95 border border-dashed border-amber-400/50 p-3 text-xs space-y-1.5 cursor-default">
+                  <div class="font-bold text-amber-300">${item.ruTitle}</div>
+                  <p class="text-slate-300 leading-relaxed">${item.ruExplain}</p>
+                  <div class="pt-1 border-t border-slate-800 text-[11px] text-sky-300 italic">
+                    Пример: ${item.speakingTip}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Card Footer: Hours, Cost, RU Hint Toggle & Add/Remove -->
+            <div class="pt-3 border-t border-dashed border-slate-800 flex items-center justify-between gap-2 font-mono-code text-xs">
+              <div class="flex items-center gap-2.5">
+                <span class="text-slate-300">⏱ ${item.hours.toFixed(1)}h</span>
+                <span class="${item.cost === 0 ? 'text-emerald-400 font-bold' : 'text-amber-300 font-bold'}">
+                  ${item.cost === 0 ? 'FREE' : '$' + item.cost}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="toggleTranslation(event, ${item.id})"
+                  class="px-2 py-1 rounded-lg border font-sans text-[11px] font-semibold transition cursor-pointer ${isRuOpen ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300'}"
+                >
+                  ${isRuOpen ? 'Скрыть RU' : 'Перевод'}
+                </button>
+                <span class="font-bold ${isSelected ? 'text-sky-400' : 'text-slate-500'}">
+                  ${isSelected ? '[ ✓ ]' : '[ + ]'}
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('selectedCountBadge').textContent = `${state.selectedActivities.size} / 9 selected`;
+
+      // Update Time Counter HUD
+      updateCounterStyle('timeHudBox', 'timeCounterVal', 'timeBar', totalHours, 10, 8, `${totalHours.toFixed(1)}h`);
+      // Update Budget Counter HUD
+      updateCounterStyle('budgetHudBox', 'budgetCounterVal', 'budgetBar', totalCost, 100, 80, `$${totalCost}`);
+
+      renderDynamicBanner(totalHours, totalCost);
+    }
+
+    function updateCounterStyle(boxId, valId, barId, current, max, warnThreshold, label) {
+      const box = document.getElementById(boxId);
+      const val = document.getElementById(valId);
+      const bar = document.getElementById(barId);
+      val.textContent = label;
+      bar.style.width = `${Math.min((current / max) * 100, 100)}%`;
+
+      if (current > max) {
+        box.className = 'rounded-xl bg-rose-950/45 border-2 border-rose-500 px-4 py-3 min-w-[140px] transition-colors';
+        val.className = 'text-2xl sm:text-3xl font-mono-code font-bold text-rose-400 mt-1';
+        bar.className = 'h-full bg-rose-500 transition-all duration-300';
+      } else if (current >= warnThreshold) {
+        box.className = 'rounded-xl bg-amber-950/35 border-2 border-amber-400 px-4 py-3 min-w-[140px] transition-colors';
+        val.className = 'text-2xl sm:text-3xl font-mono-code font-bold text-amber-300 mt-1';
+        bar.className = 'h-full bg-amber-400 transition-all duration-300';
+      } else {
+        box.className = 'rounded-xl bg-slate-950/90 border-2 border-sky-500/40 px-4 py-3 min-w-[140px] transition-colors';
+        val.className = 'text-2xl sm:text-3xl font-mono-code font-bold text-sky-400 mt-1';
+        bar.className = 'h-full bg-sky-400 transition-all duration-300';
+      }
+    }
+
+    function toggleActivity(id) {
+      if (state.selectedActivities.has(id)) {
+        state.selectedActivities.delete(id);
+      } else {
+        state.selectedActivities.add(id);
+      }
+      renderActivitiesAndHud();
+    }
+
+    function toggleTranslation(event, id) {
+      event.stopPropagation();
+      if (state.openTranslations.has(id)) {
+        state.openTranslations.delete(id);
+      } else {
+        state.openTranslations.add(id);
+      }
+      renderActivitiesAndHud();
+    }
+
+    function renderDynamicBanner(totalHours, totalCost) {
+      const banner = document.getElementById('dynamicBanner');
+      const overTime = totalHours > 10;
+      const overBudget = totalCost > 100;
+
+      if (overTime || overBudget) {
+        const issues = [];
+        if (overTime) issues.push(`time exceeded by ${(totalHours - 10).toFixed(1)}h`);
+        if (overBudget) issues.push(`budget exceeded by $${totalCost - 100}`);
+
+        banner.className = 'rounded-xl p-4 border-l-4 border-rose-500 bg-rose-950/35 text-rose-100';
+        banner.innerHTML = `
+          <div class="text-xs font-mono-code font-bold text-rose-400 uppercase mb-1">⚠ Constraint Violation (${issues.join(' & ')})</div>
+          <p class="text-xs sm:text-sm leading-relaxed">
+            <strong>Teacher Coach:</strong> Ask your student which module he/she'll drop and what trade-off he/she proposes using:
+            <span class="text-amber-300 font-semibold">“I'd be happy to drop…, but how about if we…, then we can…?”</span>
+          </p>
+        `;
+      } else if (state.selectedActivities.size === 0) {
+        banner.className = 'rounded-xl p-4 border-l-4 border-sky-400 bg-slate-950/85 text-slate-200';
+        banner.innerHTML = `
+          <div class="text-xs font-mono-code font-bold text-sky-400 uppercase mb-1">Step 1 // Initial Pitch</div>
+          <p class="text-xs sm:text-sm leading-relaxed">
+            <strong>Teacher Coach:</strong> Ask your student to pick 4–5 modules he/she is <span class="text-sky-300 font-semibold">fond of / really into</span> and reject 2 modules that he/she is <span class="text-rose-300 font-semibold">not keen on</span> or <span class="text-rose-300 font-semibold">fed up with</span>.
+          </p>
+        `;
+      } else {
+        const remHours = (10 - totalHours).toFixed(1);
+        const remBudget = 100 - totalCost;
+        banner.className = 'rounded-xl p-4 border-l-4 border-emerald-400 bg-emerald-950/25 text-emerald-100';
+        banner.innerHTML = `
+          <div class="text-xs font-mono-code font-bold text-emerald-400 uppercase mb-1">✓ Within Constraints (${remHours}h &amp; $${remBudget} left)</div>
+          <p class="text-xs sm:text-sm leading-relaxed">
+            <strong>Teacher Coach:</strong> Click <span class="text-violet-300 font-semibold">⚡ Challenge /span> above to throw a co-planner objection and force a compromise with <span class="text-amber-300 font-semibold">“Given the choice, I'd much rather…”</span>
+          </p>
+        `;
+      }
+    }
+
+    // Co-Planner Challenge Generator
+    function triggerChallenge() {
+      state.challengeIdx = (state.challengeIdx + 1) % CHALLENGES.length;
+      const item = CHALLENGES[state.challengeIdx];
+      const box = document.getElementById('challengeBox');
+      box.classList.remove('hidden');
+      document.getElementById('challengeQuote').textContent = item.quote;
+      document.getElementById('challengeHint').textContent = `Goal: ${item.hint}`;
+    }
+
+    // Teacher's Glossary Controls
+    function toggleGlossary() {
+      state.glossaryOpen = !state.glossaryOpen;
+      document.getElementById('glossaryPanel').classList.toggle('hidden', !state.glossaryOpen);
+      document.getElementById('glossaryBtnLabel').textContent = state.glossaryOpen
+        ? "Hide Teacher's Glossary"
+        : "Teacher's Glossary (Словарь)";
+    }
+
+    function renderGlossary() {
+      const q = (document.getElementById('glossaryFilter')?.value || '').trim().toLowerCase();
+      const grid = document.getElementById('glossaryGrid');
+      const filtered = GLOSSARY.filter(g =>
+        g.term.toLowerCase().includes(q) ||
+        g.ru.toLowerCase().includes(q) ||
+        g.desc.toLowerCase().includes(q)
+      );
+
+      grid.innerHTML = filtered.map(g => `
+        <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3.5 flex flex-col justify-between gap-1.5">
+          <div>
+            <div class="font-mono-code text-xs sm:text-sm font-bold text-amber-300">${g.term}</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-100 mt-0.5">${g.ru}</div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed pt-1.5 border-t border-slate-800/80">${g.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function resetActivities() {
+      state.selectedActivities.clear();
+      renderActivitiesAndHud();
+    }
+
+    function resetPhrases() {
+      state.usedPhrases.clear();
+      renderPhraseBank();
+    }
+
+    // Initial Render
+    renderPhraseBank();
+    renderActivitiesAndHud();
+    renderGlossary();
+  </script>
+</body>
+</html>
